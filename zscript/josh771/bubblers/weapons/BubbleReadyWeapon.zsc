@@ -1,9 +1,11 @@
 class Bubble_ReadyWeapon : HideousBubble
 {
-    override void PostBeginPlay()
-    {
-        pitch = -90.;
-    }
+    private transient CVar SelfAngle;
+    private transient CVar SelfRoll;
+    private transient CVar SelfLower;
+    private transient CVar SelfPitch;
+    private transient CVar SelfShift;
+    private transient CVar SelfPOffset;
 
     override bool CheckVisible(Actor target)
     {
@@ -48,9 +50,19 @@ class Bubble_ReadyWeapon : HideousBubble
                 let hdp = hdplayerpawn(target);
                 let cam = hdp.scopecamera? hdp.scopecamera : target;
 
-                angle = cam.angle - 90. + hdp.wepbob.x * 0.1;
-                roll  = cam.pitch;
-                lower = hdp.wepbob.y * 0.1;
+                if(!SelfAngle) SelfAngle = CVar.GetCVar('hdb_selfangle', target.player);
+                if(!SelfRoll) SelfRoll = CVar.GetCVar('hdb_selfroll', target.player);
+                if(!SelfLower) SelfLower = CVar.GetCVar('hdb_selflower', target.player);
+                if(!SelfPitch) SelfPitch = CVar.GetCVar('hdb_selfpitch', target.player);
+                if(!SelfShift) SelfShift = CVar.GetCVar('hdb_selfshift', target.player);
+                if(!SelfPOffset) SelfPOffset = CVar.GetCVar('hdb_selfpoffset', target.player);
+
+                angle = cam.angle - 90 + hdp.wepbob.x * SelfAngle.GetFloat();
+                roll  = cam.pitch * SelfRoll.GetFloat();
+                lower = hdp.wepbob.y * SelfLower.GetFloat();
+                shift = SelfShift.GetFloat();
+                pitch_offset = SelfPOffset.GetFloat();
+                pitch = SelfPitch.GetInt();
 
                 let sprite_name = CopyWeaponSprite(rw, "TNT1");
 

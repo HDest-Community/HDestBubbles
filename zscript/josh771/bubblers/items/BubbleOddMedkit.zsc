@@ -1,0 +1,18 @@
+class Bubble_OddMedkit : Bubble_Weapon
+{
+    default
+    {
+        Bubble_Weapon.weaponClass "HD2ndFleshApplicator";
+        Bubble_Weapon.copyScale "HD2ndFleshApplicator";
+    }
+
+    states
+    {
+        Spawn:
+            MEDI B 1
+            {
+                LowerIfAttackHeld(7., 7.);
+            }
+            Wait;
+    }
+}

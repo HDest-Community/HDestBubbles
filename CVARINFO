@@ -5,3 +5,10 @@ nosave bool hdb_headings = true;
 nosave bool hdb_weapons = true;
 nosave bool hdb_visibletoself = false;
 nosave int hdb_magstyle = 0;
+
+user float hdb_selfangle = 0.1;
+user float hdb_selfroll = 1;
+user float hdb_selflower = 0.1;
+user float hdb_selfpitch = -90.0;
+user float hdb_selfshift = 1.0;
+user float hdb_selfpoffset = 0.0;

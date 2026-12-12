@@ -20,6 +20,15 @@ OptionMenu "HDestBubbleMenu"
 	StaticText ""
 	StaticText "Recommend disabling this if Weapon Visible to Self is enabled", 1
 	Option "$DSPLYMNU_PLAYERSPRITES", "r_drawplayersprites", "OnOff"
+	StaticText ""
+	StaticText "Configuration Options for this player's weapon bubble"
+	StaticText "Note: Only affects yourself, not everyone in a multi game."
+	Slider "Angle: ", "hdb_selfangle", -10.0, 10.0, 0.1, 1
+	Slider "Roll: ", "hdb_selfroll", -10.0, 10.0, 0.1, 1
+	Slider "Height: ", "hdb_selflower", -10.0, 10.0, 0.1, 1
+	Slider "Pitch: ", "hdb_selfpitch", -180.0, 180.0, 5, 0
+	Slider "Shift: ", "hdb_selfshift", -10.0, 10.0, 0.1, 1
+	Slider "Offset: ", "hdb_selfpoffset", -100.0, 100.0, 1, 0
 }
 
 OptionValue "BubblesMagScaleOption"

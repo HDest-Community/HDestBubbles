@@ -31,6 +31,7 @@ version "4.11"
 #include "zscript/josh771/bubblers/items/BubbleUasConsumable.zsc"
 #include "zscript/josh771/bubblers/items/BubbleUasTraumaKit.zsc"
 #include "zscript/josh771/bubblers/items/BubbleSlurpsphere.zsc"
+#include "zscript/josh771/bubblers/items/BubbleOddMedkit.zsc"
 
 #include "zscript/josh771/bubblers/misc/BubbleMagManager.zsc"
 #include "zscript/josh771/bubblers/misc/BubblePlayerHeading.zsc"
